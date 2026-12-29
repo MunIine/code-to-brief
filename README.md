@@ -8,14 +8,8 @@ Claude studies the code, documentation and git history, asks about what it canno
 
 ## Quick start
 
-1. In Claude Code, install the plugin:
-
-```
-/plugin install code-to-brief --marketplace MunIine/code-to-brief
-```
-
-2. If the commands do not appear, restart Claude Code.
-3. Open your project and run:
+1. Install the plugin from the Anthropic plugin directory.
+2. Open your project in Claude Code and run:
 
 ```
 /code-to-brief:generate overview
@@ -23,29 +17,29 @@ Claude studies the code, documentation and git history, asks about what it canno
 
 A `<project>-overview.md` file will appear in the project root.
 
-The install command needs Claude Code 2.1.275 or later. On older versions, run `/plugin marketplace add MunIine/code-to-brief`, then `/plugin install code-to-brief@munline`.
-
-To try the plugin without installing it, clone the repository and run `claude --plugin-dir <path to the plugin folder>`.
+This is the directory version of the plugin. The [full version on GitHub](https://github.com/MunIine/code-to-brief) can also read past Claude Code sessions.
 
 ## Commands
 
 | Command | What it does |
 | --- | --- |
 | `/code-to-brief:generate [template]` | Builds a brief from the code, documentation and git |
-| `/code-to-brief:generate-with-sessions [template]` | Does the same, but also reads past Claude Code sessions for this project |
+| `/code-to-brief:generate-with-sessions` | Not available in this version: shows how to get the full one |
 | `/code-to-brief:template [what you need]` | Creates your own template or refines an existing one |
 
 You can also trigger `generate` with an ordinary request, such as "describe this project for a chat". If you do not name a template, Claude picks one based on the conversation, or uses `overview` if nothing there points to one.
 
 The brief is written in your language.
 
-### When you need past sessions
+### Past sessions
 
-`generate` answers "what is this project now", while `generate-with-sessions` answers "how did the project get here": why decisions were made, what was rejected, where mistakes happened.
+`generate` answers "what is this project now". The full version also has `generate-with-sessions`, which answers "how did the project get here": why decisions were made, what was rejected, where mistakes happened.
 
-- It only runs when you launch it yourself, and uses roughly twice as many tokens.
-- It needs Node.js: a local script extracts the conversations from the logs. Without Node.js the brief is still built, but without the sessions.
-- It only sees sessions that are still stored on this computer.
+It needs a script that reads Claude Code's session logs, and the directory accepts scripts only from Verified organizations, so it is not included here. To get it, disable or remove this version, then run:
+
+```
+/plugin install code-to-brief --marketplace MunIine/code-to-brief
+```
 
 ## Templates
 
@@ -83,8 +77,8 @@ Claude follows these rules when building a brief, but they are instructions for 
 
 - **Facts.** Features are checked against the code, conclusions are marked as assumptions, and missing information is listed in the brief or in the reply.
 - **Secrets.** `.env` files and keys are not opened. Passwords, personal data and internal addresses are not included in the brief.
-- **Sessions.** Past sessions are read only when you launch `generate-with-sessions`. A local script reads the logs in `~/.claude/projects`, does not access the network, and hides common kinds of keys and passwords, but not all of them. It puts the extracted conversations in a temporary folder, which Claude deletes after reading.
-- **What Claude sees.** The files and conversations Claude reads are sent to the model, as in any Claude Code session. The plugin itself collects no data and sends nothing to its author.
+- **Sessions.** This version does not read past Claude Code sessions and contains no scripts.
+- **What Claude sees.** The files Claude reads are sent to the model, as in any Claude Code session. The plugin itself collects no data and sends nothing to its author.
 
 ## License
 

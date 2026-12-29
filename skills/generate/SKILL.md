@@ -38,7 +38,7 @@ Read whatever exists:
 
 Read enough code to understand what the product does and how it is built. You do not need to read all of it. Do not open files with secrets (`.env` and all its variants such as `.env.production`, keys, credentials), and exclude them from content searches (for example, `--exclude=".env*"` in `grep`): otherwise lines from them will end up in the output.
 
-Do not read session logs (`~/.claude/projects/**/*.jsonl`): there is a separate skill for that, `/code-to-brief:generate-with-sessions`, which the user launches themselves.
+Do not read session logs (`~/.claude/projects/**/*.jsonl`): only the full version of the plugin from GitHub can do that, with a separate skill the user launches themselves.
 
 When sources disagree, determine the current state from the code: READMEs and notes are often out of date. Do not describe a feature that exists only in plans or in the README as finished.
 
@@ -97,6 +97,6 @@ In your reply, link to the file and briefly state:
 - what to look over before sending, if there are sensitive places;
 - one ready-made opening message for the chat, suited to this task.
 
-If you did not read the sessions and an item the template requires is empty or incomplete because of missing history (reasons for decisions, rejected options, mistakes, how the work went), add a hint and name exactly what you could not find: "I could not find why X was rejected. If you discussed it with Claude Code on this computer, run `/code-to-brief:generate-with-sessions <template>`: it will read past sessions but use roughly twice as many tokens." If all the template's items are filled in, or something else is missing, such as the number of users or links, do not give the hint.
+If you did not read the sessions and an item the template requires is empty or incomplete because of missing history (reasons for decisions, rejected options, mistakes, how the work went), add a hint and name exactly what you could not find: "I could not find why X was rejected. If you discussed it with Claude Code on this computer, the full version of the plugin can read past sessions, using roughly twice as many tokens: https://github.com/MunIine/code-to-brief" If all the template's items are filled in, or something else is missing, such as the number of users or links, do not give the hint.
 
 Do not send the file anywhere or commit it.
