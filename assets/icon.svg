@@ -1,0 +1,8 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="32 32 448 448" role="img" aria-label="code-to-brief">
+  <rect x="32" y="32" width="448" height="448" rx="104" fill="#1D1F2B"/>
+  <!-- Code brace opening into lines of text -->
+  <g fill="none" stroke-width="44" stroke-linecap="round" stroke-linejoin="round">
+    <path stroke="#6FD3FF" d="M208 122c-46 0-58 20-58 54v32c0 30-14 48-42 48c28 0 42 18 42 48v32c0 34 12 54 58 54"/>
+    <path stroke="#fff" d="M264 176H396M264 256H396M264 336H336"/>
+  </g>
+</svg>

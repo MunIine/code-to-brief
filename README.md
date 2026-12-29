@@ -1,3 +1,5 @@
+<img src="assets/icon.png" alt="code-to-brief icon" width="96">
+
 # code-to-brief
 
 A Claude Code plugin that turns a project into a single Markdown file - a brief. You can paste it into Claude chat or another AI chat and discuss the project without access to the code.
