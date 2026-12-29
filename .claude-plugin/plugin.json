@@ -9,6 +9,7 @@
   "homepage": "https://github.com/MunIine/code-to-brief",
   "repository": "https://github.com/MunIine/code-to-brief",
   "license": "MIT",
+  "privacyPolicyUrl": "https://github.com/MunIine/code-to-brief/blob/main/PRIVACY.md",
   "icon": "./.claude-plugin/icon.png",
   "keywords": ["documentation", "brief", "overview", "portfolio", "handoff"]
 }

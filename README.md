@@ -80,6 +80,10 @@ Claude follows these rules when building a brief, but they are instructions for 
 - **Sessions.** This version does not read past Claude Code sessions and contains no scripts.
 - **What Claude sees.** The files Claude reads are sent to the model, as in any Claude Code session. The plugin itself collects no data and sends nothing to its author.
 
+## Privacy
+
+[Privacy Policy](https://github.com/MunIine/code-to-brief/blob/main/PRIVACY.md)
+
 ## License
 
 [MIT](LICENSE)
