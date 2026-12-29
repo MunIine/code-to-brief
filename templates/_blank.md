@@ -1,9 +1,8 @@
 <!--
 A blank for your own template. The easiest way to create a template is the
 /code-to-brief:template command, but you can also do it by hand:
-1. Copy this file to the templates/ folder in the plugin's data:
-   ~/.claude/plugins/data/<plugin id>/templates/<template>.md
-   It will survive plugin updates there. Keep the name short, in lowercase
+1. Copy this file to the templates/ folder in the plugin's data folder and
+   rename it to <template>.md. It will survive plugin updates there. Keep the name short, in lowercase
    Latin letters: journalism.md is called as /code-to-brief:generate journalism.
 2. Fill in the sections below and delete this comment.
 3. Keep the file short, up to about 60 lines. Do not repeat the general rules

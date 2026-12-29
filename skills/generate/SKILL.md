@@ -38,7 +38,7 @@ Read whatever exists:
 
 Read enough code to understand what the product does and how it is built. You do not need to read all of it. Do not open files with secrets (`.env` and all its variants such as `.env.production`, keys, credentials), and exclude them from content searches (for example, `--exclude=".env*"` in `grep`): otherwise lines from them will end up in the output.
 
-Do not read session logs (`~/.claude/projects/**/*.jsonl`).
+Do not read Claude Code session logs.
 
 When sources disagree, determine the current state from the code: READMEs and notes are often out of date. Do not describe a feature that exists only in plans or in the README as finished.
 
