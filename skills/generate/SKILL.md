@@ -17,7 +17,7 @@ Each template is a separate file. The file name is the template name: `portfolio
 - `${CLAUDE_PLUGIN_DATA}/templates/` - templates added by the user. The folder may not exist, which is fine;
 - `${CLAUDE_PLUGIN_ROOT}/templates/` - built-in templates.
 
-Look at what is in both folders instead of relying on the list in the argument hint. If a name appears in both, use the user's template. Files whose names start with an underscore are not templates.
+Look at what is in both folders instead of relying on the list in the argument hint. If a name appears in both, use the user's template. Files whose names start with `_` are not templates.
 
 - **A template is named.** Read its file. The user may name it in another language or describe it in their own words: choose the matching file. Treat the remaining words in the arguments as a refinement: in "portfolio for freelancing" the template is `portfolio`.
 - **No template is named.** Pick one based on the conversation, and if nothing there points to one, use `overview`.
@@ -29,16 +29,16 @@ Read only the file of the template you need; the others are not needed.
 
 Read whatever exists:
 
-- the README, the project's instruction files for AI assistants, the documentation folder, the changelog. Also look there for who does what in the project: rules for working with AI often describe the roles directly;
+- README, CLAUDE.md, AGENTS.md, the documentation folder, the changelog. Also look there for who does what in the project: rules for working with AI often describe the roles directly;
 - the dependency manifest, folder structure, entry points and main screens or commands;
 - git history: first and latest commits, major changes, tags;
 - Claude Code's memory about this project, if available;
 - the current conversation, if the project was discussed in it;
-- earlier files built by this plugin with any template (in the project root, named after the project and the template, such as `myapp-portfolio.md`). Take from them what only the user could have provided: motives, role, results. Verify everything else again. If the user asks to build the file from scratch, do not read earlier files.
+- earlier files built by this plugin with any template (`<project>-*.md` in the project root). Take from them what only the user could have provided: motives, role, results. Verify everything else again. If the user asks to build the file from scratch, do not read earlier files.
 
-Read enough code to understand what the product does and how it is built. You do not need to read all of it. Do not open files with secrets: environment files (including the production, local and other variants), keys and passwords. Exclude them by name from content searches too: otherwise lines from them will end up in the output.
+Read enough code to understand what the product does and how it is built. You do not need to read all of it. Do not open files with secrets (`.env` and all its variants such as `.env.production`, keys, credentials), and exclude them from content searches (for example, `--exclude=".env*"` in `grep`): otherwise lines from them will end up in the output.
 
-Do not read Claude Code session logs.
+Do not read session logs (`~/.claude/projects/**/*.jsonl`).
 
 When sources disagree, determine the current state from the code: READMEs and notes are often out of date. Do not describe a feature that exists only in plans or in the README as finished.
 
@@ -46,7 +46,7 @@ A requirement is not yet a fact. "Must", "should", a rule or an unchecked checkl
 
 If the folder contains no code (for example, it lives in Roblox Studio or another editor), describe the features from the documentation and say so once in the brief itself: in the section on the project's state or in "What is missing".
 
-Verify figures, dates and results from memory, the README and notes against the code, the git history or finished files: notes sometimes record a forecast or plan as something that has already happened. If you cannot verify them, write "according to the project notes".
+Verify figures, dates and results from memory, the README and notes against the code, git or finished files: notes sometimes record a forecast or plan as something that has already happened. If you cannot verify them, write "according to the project notes".
 
 A reason is also a claim that needs confirmation. An explanation in the notes of why something happened is often an AI's guess, even if it is written confidently. State it as fact only if the user, a measurement or a check has confirmed it. Otherwise mark it: "presumably, new users left because they could not find the button".
 

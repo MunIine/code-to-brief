@@ -6,7 +6,7 @@ code-to-brief is a set of instructions for Claude Code. It has no server, accoun
 
 ## What is read
 
-- **Project data.** To build a brief, Claude reads files in your project, its git history (which can contain author names and email addresses), Claude Code's memory about the project and the current conversation. The plugin instructs Claude not to open files with secrets, such as environment files and keys.
+- **Project data.** To build a brief, Claude reads files in your project, its git history (which can contain author names and email addresses), Claude Code's memory about the project and the current conversation. The plugin instructs Claude not to open files with secrets, such as `.env`.
 - **Past sessions are not read.** The plugin contains no scripts and instructs Claude not to open Claude Code session logs.
 
 ## Where the data goes

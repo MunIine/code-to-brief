@@ -1,7 +1,7 @@
 {
   "name": "code-to-brief",
   "description": "Builds a Markdown brief from a project that you can paste into Claude chat to discuss the project without access to the code",
-  "version": "0.1.4",
+  "version": "0.1.5",
   "author": {
     "name": "Munline",
     "url": "https://github.com/MunIine"
