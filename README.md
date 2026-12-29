@@ -63,7 +63,7 @@ Your templates are stored separately from the plugin, in the plugin's own data f
 Claude follows these rules when building a brief, but they are instructions for a model, not a guarantee. Look through the file before sharing it.
 
 - **Facts.** Features are checked against the code, conclusions are marked as assumptions, and missing information is listed in the brief or in the reply.
-- **Secrets.** `.env` files and keys are not opened. Passwords, personal data and internal addresses are not included in the brief.
+- **Secrets.** Environment files and keys are not opened. Passwords, personal data and internal addresses are not included in the brief.
 - **Sessions.** The plugin does not read past Claude Code sessions and contains no scripts.
 - **What Claude sees.** The files Claude reads are sent to the model, as in any Claude Code session. The plugin itself collects no data and sends nothing to its author.
 

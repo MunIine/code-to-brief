@@ -29,14 +29,14 @@ Read only the file of the template you need; the others are not needed.
 
 Read whatever exists:
 
-- README, CLAUDE.md, AGENTS.md, the documentation folder, the changelog. Also look there for who does what in the project: rules for working with AI often describe the roles directly;
+- the README, the project's instruction files for AI assistants, the documentation folder, the changelog. Also look there for who does what in the project: rules for working with AI often describe the roles directly;
 - the dependency manifest, folder structure, entry points and main screens or commands;
 - git history: first and latest commits, major changes, tags;
 - Claude Code's memory about this project, if available;
 - the current conversation, if the project was discussed in it;
 - earlier files built by this plugin with any template (`<project>-*.md` in the project root). Take from them what only the user could have provided: motives, role, results. Verify everything else again. If the user asks to build the file from scratch, do not read earlier files.
 
-Read enough code to understand what the product does and how it is built. You do not need to read all of it. Do not open files with secrets (`.env` and all its variants such as `.env.production`, keys, credentials), and exclude them from content searches (for example, `--exclude=".env*"` in `grep`): otherwise lines from them will end up in the output.
+Read enough code to understand what the product does and how it is built. You do not need to read all of it. Do not open files with secrets: environment files (a dot followed by "env", with any ending, such as the production or local variant), keys and passwords. Exclude them by name from content searches too: otherwise lines from them will end up in the output.
 
 Do not read Claude Code session logs.
 

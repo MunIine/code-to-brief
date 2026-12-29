@@ -59,4 +59,4 @@ Information important for continuing that was not found in the project.
 - Take the state from the code and git, including uncommitted changes, not from plans in the documentation.
 - The user sets the priorities. If you proposed the order of the steps, say so.
 - File paths and function names are appropriate here, but explain what they do.
-- Do not include credentials or server addresses, even if they are needed for the work.
+- Do not include passwords, keys or server addresses, even if they are needed for the work.
