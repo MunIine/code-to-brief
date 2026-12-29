@@ -7,7 +7,7 @@ code-to-brief is a set of instructions for Claude Code. It has no server, accoun
 ## What is read
 
 - **Project data.** To build a brief, Claude reads files in your project, its git history (which can contain author names and email addresses), Claude Code's memory about the project and the current conversation. The plugin instructs Claude not to open files with secrets, such as `.env`.
-- **Past sessions, full version only.** If you launch `generate-with-sessions`, a local script reads the Claude Code session logs for the project on your computer. The version in the Anthropic plugin directory does not include this script and does not read past sessions.
+- **Past sessions are not read.** The plugin contains no scripts and instructs Claude not to open Claude Code session logs.
 
 ## Where the data goes
 
@@ -18,7 +18,6 @@ code-to-brief is a set of instructions for Claude Code. It has no server, accoun
 
 - **Briefs** are saved in your project folder. The plugin instructs Claude to leave out passwords, keys and personal data, but this is not a guarantee: check a brief before you share it.
 - **Your own templates** are saved in the plugin's data folder.
-- **Extracted conversations, full version only,** are placed in a temporary folder. Claude is instructed to delete it after reading.
 
 You can delete all of these files at any time.
 
