@@ -27,6 +27,18 @@ The install command needs Claude Code 2.1.275 or later. On older versions, run `
 
 To try the plugin without installing it, clone the repository and run `claude --plugin-dir <path to the plugin folder>`.
 
+### Full and directory versions
+
+This repository contains the full version of the plugin. A smaller version is prepared for the Anthropic plugin directory, which accepts scripts only from Verified organizations.
+
+| | Full version (this branch) | Directory version (`directory` branch) |
+| --- | --- | --- |
+| `generate` and `template` | Yes | Yes |
+| `generate-with-sessions`, which uses past Claude Code sessions | Yes | No |
+| Contains a script | Yes, needs Node.js | No |
+
+Use one version at a time: they share the same name and commands. If you switch, copy your own templates to the new version's data folder.
+
 ## Commands
 
 | Command | What it does |
