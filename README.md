@@ -1,79 +1,81 @@
 # code-to-brief
 
-Плагин для Claude Code, который собирает из проекта один Markdown-файл - справку. Её можно закинуть в чат Claude или другой ИИ-чат и обсуждать проект без доступа к коду.
+A Claude Code plugin that turns a project into a single Markdown file - a brief. You can paste it into Claude chat or another AI chat and discuss the project without access to the code.
 
-Claude изучает код, документацию и историю git, спрашивает то, чего там не найти (зачем начат проект, какова ваша роль), и сохраняет справку в корне проекта. Сам он её никуда не отправляет и не коммитит.
+Claude studies the code, documentation and git history, asks about what it cannot find there (why the project was started, what your role is), and saves the brief in the project root. It does not send the brief anywhere or commit it.
 
-## Быстрый старт
+## Quick start
 
-1. Положите папку плагина в `~/.claude/skills/code-to-brief` (на Windows - `%USERPROFILE%\.claude\skills\code-to-brief`).
-2. Перезапустите Claude Code.
-3. Откройте свой проект и выполните:
+1. Put the plugin folder in `~/.claude/skills/code-to-brief` (on Windows, `%USERPROFILE%\.claude\skills\code-to-brief`).
+2. Restart Claude Code.
+3. Open your project and run:
 
 ```
 /code-to-brief:generate overview
 ```
 
-В корне проекта появится файл `<проект>-overview.md`.
+A `<project>-overview.md` file will appear in the project root.
 
-Чтобы попробовать плагин без установки, запустите `claude --plugin-dir <путь к папке плагина>`.
+To try the plugin without installing it, run `claude --plugin-dir <path to the plugin folder>`.
 
-## Команды
+## Commands
 
-| Команда | Что делает |
+| Command | What it does |
 | --- | --- |
-| `/code-to-brief:generate [шаблон]` | Собирает справку по коду, документации и git |
-| `/code-to-brief:generate-with-sessions [шаблон]` | То же, но читает и прошлые сессии Claude Code по этому проекту |
-| `/code-to-brief:template [что нужно]` | Создаёт свой шаблон или дорабатывает готовый |
+| `/code-to-brief:generate [template]` | Builds a brief from the code, documentation and git |
+| `/code-to-brief:generate-with-sessions [template]` | Does the same, but also reads past Claude Code sessions for this project |
+| `/code-to-brief:template [what you need]` | Creates your own template or refines an existing one |
 
-`generate` можно вызвать и обычной просьбой, например «опиши этот проект для чата». Если не назвать шаблон, Claude подберёт его по разговору, а без подсказок возьмёт `overview`.
+You can also trigger `generate` with an ordinary request, such as "describe this project for a chat". If you do not name a template, Claude picks one based on the conversation, or uses `overview` if nothing there points to one.
 
-### Когда нужны прошлые сессии
+The brief is written in your language.
 
-`generate` отвечает на вопрос «что это за проект сейчас», а `generate-with-sessions` - «как проект к этому пришёл»: почему приняли решения, от чего отказались, где ошиблись.
+### When you need past sessions
 
-- Запускается только вручную и тратит примерно вдвое больше токенов.
-- Требует Node.js: разговоры из логов достаёт локальный скрипт. Без Node.js справка соберётся, но без учёта сессий.
-- Видит только сессии, которые сохранились на этом компьютере.
+`generate` answers "what is this project now", while `generate-with-sessions` answers "how did the project get here": why decisions were made, what was rejected, where mistakes happened.
 
-## Шаблоны
+- It only runs when you launch it yourself, and uses roughly twice as many tokens.
+- It needs Node.js: a local script extracts the conversations from the logs. Without Node.js the brief is still built, but without the sessions.
+- It only sees sessions that are still stored on this computer.
 
-| Шаблон | Для чего | Объём |
+## Templates
+
+| Template | Purpose | Length |
 | --- | --- | --- |
-| `overview` | Добавить описание проекта в память чата | 200-400 слов |
-| `portfolio` | Обсудить, как подать проект в портфолио, и написать текст | 600-1200 слов, для большого проекта до 2000 |
-| `handoff` | Продолжить работу с того места, где остановились | 600-1200 слов, для большого проекта до 2000 |
+| `overview` | Add a project description to the chat's memory | 200-400 words |
+| `portfolio` | Discuss how to present the project in a portfolio and write the text | 600-1200 words, up to 2000 for a large project |
+| `handoff` | Continue work from where it stopped | 600-1200 words, up to 2000 for a large project |
 
-К шаблону можно добавить уточнение:
-
-```
-/code-to-brief:generate portfolio для фриланса
-```
-
-### Свой шаблон
-
-Опишите, для чего нужна справка:
+You can add a refinement to the template:
 
 ```
-/code-to-brief:template письмо инвестору
+/code-to-brief:generate portfolio for freelancing
 ```
 
-Claude задаст несколько вопросов, покажет черновик и сохранит его после вашего согласия. Если результат не понравился, скажите, что поправить:
+### Your own template
+
+Describe what you need the brief for:
 
 ```
-/code-to-brief:template investor-letter: слишком много техники, мало выводов
+/code-to-brief:template letter to an investor
 ```
 
-Свои шаблоны хранятся отдельно от плагина, в `~/.claude/plugins/data/<id плагина>/templates/`, и переживают его обновления. Если имя совпадает со встроенным, используется ваш шаблон. Для ручной работы есть заготовка [templates/_blank.md](templates/_blank.md).
+Claude will ask a few questions, show a draft and save it once you agree. If you do not like the result, say what to fix:
 
-## Точность и приватность
+```
+/code-to-brief:template investor-letter: too much technical detail, too few takeaways
+```
 
-Claude следует этим правилам при сборке, но это инструкции для модели, а не гарантия. Просмотрите файл перед тем, как им делиться.
+Your templates are stored separately from the plugin, in `~/.claude/plugins/data/<plugin id>/templates/`, and survive its updates. If a name matches a built-in template, yours is used. To write one by hand, start from [templates/_blank.md](templates/_blank.md).
 
-- **Факты.** Возможности сверяются с кодом, выводы помечаются как предположения, а недостающее перечисляется в справке или в ответе.
-- **Секреты.** Файлы `.env` и ключи не открываются. Пароли, личные данные и внутренние адреса в справку не включаются.
-- **Сессии.** Скрипт только читает логи, не ходит в сеть и скрывает типичные ключи и пароли, но не все. Разговоры он складывает во временную папку, которую Claude удаляет после чтения.
+## Accuracy and privacy
 
-## Лицензия
+Claude follows these rules when building a brief, but they are instructions for a model, not a guarantee. Look through the file before sharing it.
+
+- **Facts.** Features are checked against the code, conclusions are marked as assumptions, and missing information is listed in the brief or in the reply.
+- **Secrets.** `.env` files and keys are not opened. Passwords, personal data and internal addresses are not included in the brief.
+- **Sessions.** The script only reads the logs, does not access the network, and hides common kinds of keys and passwords, but not all of them. It puts the conversations in a temporary folder, which Claude deletes after reading.
+
+## License
 
 [MIT](LICENSE)

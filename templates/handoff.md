@@ -1,62 +1,62 @@
 # handoff
 
-Продолжить работу с того места, где остановились: обсудить в чате следующие шаги, решения и открытые вопросы.
+Continue work from where it stopped: discuss next steps, decisions and open questions in the chat.
 
-## Вопросы
+## Questions
 
-- Что сейчас в приоритете?
-- Есть ли начатая работа, которой не видно в репозитории?
-- Что мешает двигаться дальше?
+- What is the priority right now?
+- Is there any work in progress that the repository does not show?
+- What is getting in the way of moving forward?
 
-## Объём
+## Length
 
-600-1200 слов, для большого проекта до 2000.
+600-1200 words, up to 2000 for a large project.
 
-## Структура
+## Structure
 
 ```markdown
-# <Название>
+# <Name>
 
-> Это справка о проекте для обсуждения в чате. Кода у тебя нет. Опирайся на
-> эту справку, а если сведений не хватает, спроси и не додумывай.
-> Цель обсуждения: продолжить работу с того места, где остановились.
-> Справка составлена <дата>, последний коммит от <дата>.
+> This is a project brief for discussion in chat. You do not have the code.
+> Rely on this brief, and if information is missing, ask instead of guessing.
+> Purpose of the discussion: continue work from where it stopped.
+> Brief written on <date>, last commit on <date>.
 
-## Суть
-Два-три предложения: что это и для кого.
+## Summary
+Two or three sentences: what it is and who it is for.
 
-## Состояние
-**Работает:** что готово и запущено.
-**Сделано последним:** чем занимались перед остановкой.
-**Не закоммичено:** незавершённые изменения, если они есть.
-**Не сделано:** начатое, отложенное и известные ограничения.
+## Current state
+**Working:** what is finished and running.
+**Done most recently:** what was being worked on before the stop.
+**Uncommitted:** unfinished changes, if any.
+**Not done:** what was started or postponed, and known limitations.
 
-## Как устроен
-Части проекта, стек и как они связаны.
+## How it is built
+The parts of the project, the stack and how they are connected.
 
-## Важные файлы
-Таблица «файл или папка - что там»: с чего начать и где главная логика.
+## Important files
+A "file or folder - what is there" table: where to start and where the main logic is.
 
-## Принятые решения
-Что решили и почему, чтобы не обсуждать это заново. Для каждого: чьё это решение
-(пользователя, ИИ или неизвестно) и сделано ли оно или только запланировано.
+## Decisions made
+What was decided and why, so it is not discussed all over again. For each: whose
+decision it is (the user's, the AI's or unknown) and whether it is implemented or only planned.
 
-## Договорённости
-Правила работы над проектом: кто что делает, стиль, коммиты.
+## Working agreements
+Rules for working on the project: who does what, style, commits.
 
-## Открытые вопросы
-Что ещё не решено и от чего зависит решение.
+## Open questions
+What is still undecided and what the decision depends on.
 
-## Следующие шаги
-Нумерованный список по порядку выполнения.
+## Next steps
+A numbered list in the order of execution.
 
-## Чего не хватает
-Важные для продолжения сведения, которых не нашлось в проекте.
+## What is missing
+Information important for continuing that was not found in the project.
 ```
 
-## Нюансы
+## Nuances
 
-- Состояние бери из кода и git, включая незакоммиченные изменения, а не из планов в документации.
-- Приоритеты называет пользователь. Если порядок шагов предложил ты, так и напиши.
-- Здесь уместны пути к файлам и названия функций, но поясняй, что они делают.
-- Не включай доступы и адреса серверов, даже если они нужны для работы.
+- Take the state from the code and git, including uncommitted changes, not from plans in the documentation.
+- The user sets the priorities. If you proposed the order of the steps, say so.
+- File paths and function names are appropriate here, but explain what they do.
+- Do not include credentials or server addresses, even if they are needed for the work.

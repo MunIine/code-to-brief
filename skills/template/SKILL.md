@@ -1,90 +1,90 @@
 ---
 name: template
-description: Создаёт новый или дорабатывает готовый шаблон для плагина code-to-brief - файл с вопросами, структурой и нюансами, по которому generate собирает справку о проекте. Используй, когда пользователь хочет добавить свой шаблон или изменить уже добавленный, например для статьи, презентации или письма инвестору. Use when the user wants to add or edit a custom code-to-brief template.
-argument-hint: "[новый шаблон | шаблон: что изменить]"
+description: Creates a new template for the code-to-brief plugin or refines an existing one - a file with questions, structure and nuances that generate uses to build a project brief. Use when the user wants to add their own code-to-brief template or change one they already added, for example for an article, a presentation or a letter to an investor.
+argument-hint: "[new template | template: what to change]"
 ---
 
-# Шаблон для generate
+# Template for generate
 
-Помоги пользователю создать или доработать шаблон: файл, по которому `/code-to-brief:generate <шаблон>` будет собирать справку о проекте для чата.
+Help the user create or refine a template: the file that `/code-to-brief:generate <template>` uses to build a project brief for chat.
 
-Что хочет пользователь: $ARGUMENTS
+What the user wants: $ARGUMENTS
 
-Если здесь пусто, возьми задачу из разговора, а если её нет и там, спроси.
+If this is empty, take the task from the conversation, and if it is not there either, ask.
 
-- Назван шаблон, который уже есть, и сказано, что изменить (`blog: слишком много ошибок, мало выводов`), - это **доработка**. Прочитай файлы из шага 1 и переходи к разделу «Доработка готового шаблона».
-- Во всех остальных случаях это **новый шаблон**, иди по шагам.
+- If an existing template is named along with what to change (`blog: too many mistakes, too few takeaways`), this is a **refinement**. Read the files from step 1 and go to "Refining an existing template".
+- In all other cases this is a **new template**; follow the steps.
 
-## 1. Посмотри, что уже есть
+## 1. See what already exists
 
-Прочитай:
+Read:
 
-- `${CLAUDE_PLUGIN_ROOT}/templates/_blank.md` - заготовка, структуре которой нужно следовать;
-- `${CLAUDE_PLUGIN_ROOT}/templates/portfolio.md` - пример готового шаблона;
-- `${CLAUDE_PLUGIN_ROOT}/skills/generate/SKILL.md` - общие правила, которые действуют для любого шаблона.
+- `${CLAUDE_PLUGIN_ROOT}/templates/_blank.md` - the blank whose structure you must follow;
+- `${CLAUDE_PLUGIN_ROOT}/templates/portfolio.md` - an example of a finished template;
+- `${CLAUDE_PLUGIN_ROOT}/skills/generate/SKILL.md` - the general rules that apply to every template.
 
-Посмотри имена файлов в `${CLAUDE_PLUGIN_ROOT}/templates/` и `${CLAUDE_PLUGIN_DATA}/templates/`. Второй папки может не быть.
+Look at the file names in `${CLAUDE_PLUGIN_ROOT}/templates/` and `${CLAUDE_PLUGIN_DATA}/templates/`. The second folder may not exist.
 
-Если похожий шаблон уже есть, скажи об этом. Часто новый не нужен: хватает уточнения при запуске, например `/code-to-brief:generate portfolio для фриланса`. Пусть решит пользователь.
+If a similar template already exists, say so. Often a new one is not needed: a refinement at launch is enough, for example `/code-to-brief:generate portfolio for freelancing`. Let the user decide.
 
-## 2. Спроси
+## 2. Ask
 
-Задай одним сообщением не больше 4 коротких вопросов. Пропусти то, что уже ясно из запроса:
+Ask no more than 4 short questions in a single message. Skip what is already clear from the request:
 
-- что пользователь будет делать с этой справкой в чате и что хочет получить в итоге;
-- для кого итоговый результат;
-- о чём в справке нужно рассказать обязательно и чего в ней быть не должно;
-- есть ли пример, на который стоит ориентироваться.
+- what the user will do with this brief in the chat and what they want to end up with;
+- who the final result is for;
+- what the brief must cover and what it must not contain;
+- whether there is an example to follow.
 
-## 3. Составь черновик
+## 3. Write a draft
 
-Файл пока не создавай: сначала черновик увидит пользователь. Следуй заготовке `_blank.md`: назначение, «Вопросы», «Объём», «Структура», «Нюансы». Комментарий из начала заготовки не переноси.
+Do not create the file yet: the user will see the draft first. Follow the `_blank.md` blank: purpose, "Questions", "Length", "Structure", "Nuances". Do not carry over the comment at the start of the blank.
 
-- **Вопросы** - от двух до четырёх, только о том, чего не узнать из проекта.
-- **Структура** - разделы, которые нужны именно для этой задачи. Не копируй их из других шаблонов по привычке. Вводную справку в начале и раздел «Чего не хватает» оставь, если нет причины их убрать.
-- **Нюансы** - что раскрыть подробнее, что опустить, каких ошибок избегать.
-- Шаблон должен подходить для любых проектов: не вписывай в него сведения о текущем.
-- Не повторяй общие правила из `generate` и не противоречь им: отменить их шаблон не может.
-- Уложись примерно в 60 строк.
+- **Questions** - two to four, only about what the project itself cannot tell you.
+- **Structure** - the sections this particular task needs. Do not copy them from other templates out of habit. Keep the introductory note at the start and the "What is missing" section unless there is a reason to remove them.
+- **Nuances** - what to cover in more detail, what to leave out, which mistakes to avoid.
+- The template must suit any project: do not put information about the current one in it.
+- Do not repeat the general rules from `generate` or contradict them: a template cannot override them.
+- Keep it to about 60 lines.
 
-По шаблону собирают справку для чата, а не готовый результат. Для статьи это материал, по которому её напишут в чате, а не сама статья.
+A template is used to build a brief for chat, not the finished result. For an article, it is the material from which the article will be written in the chat, not the article itself.
 
-## 4. Проверь черновик
+## 4. Check the draft
 
-Пройди по списку и исправь, чего не хватает. Если пункт этому шаблону не нужен, пропусти его осознанно:
+Go through the list and fix what is missing. If this template does not need an item, skip it deliberately:
 
-- **Роль.** Понятно ли из справки, кто что делал в проекте? Если для задачи это важно, нужны раздел и вопрос, в том числе о том, упоминать ли ИИ.
-- **Границы списков.** Для каждого раздела со списком сказано, сколько пунктов нужно и какие выбирать. Иначе в справку попадёт всё подряд.
-- **Выводы.** Там, где важны причины и уроки, а не только факты, это прямо сказано в описании раздела.
-- **Отказы.** Есть ли место для решений, от которых отказались, если для задачи они интересны?
-- **Пробелы.** Для сведений, которые знает только пользователь, есть вопрос.
-- **Ответы пользователя.** Всё, что он просил включить или исключить, учтено в шаблоне.
+- **Role.** Does the brief make clear who did what in the project? If that matters for the task, it needs a section and a question, including whether to mention AI.
+- **List limits.** Every section with a list says how many items are needed and which to choose. Otherwise everything will end up in the brief.
+- **Takeaways.** Where reasons and lessons matter, not just facts, the section's description says so directly.
+- **Rejected options.** Is there a place for decisions that were abandoned, if they are of interest for the task?
+- **Gaps.** There is a question for information that only the user knows.
+- **The user's answers.** Everything they asked to include or exclude is reflected in the template.
 
-## 5. Покажи и сохрани
+## 5. Show and save
 
-До сохранения коротко покажи пользователю:
+Before saving, briefly show the user:
 
-- разделы и вопросы, по одной строке на каждый;
-- что ты добавил сам, без его просьбы, и зачем.
+- the sections and questions, one line each;
+- what you added yourself without being asked, and why.
 
-Спроси, сохранять или что-то поменять. Полный текст файла показывай, только если он попросит.
+Ask whether to save it or change something. Show the full text of the file only if they ask.
 
-После согласия сохрани файл как `${CLAUDE_PLUGIN_DATA}/templates/<шаблон>.md`, при необходимости создай папку. Там он переживёт обновления плагина. Имя - одно или два слова латиницей, строчными буквами, через дефис: `journalism`, `investor-letter`.
+Once they agree, save the file as `${CLAUDE_PLUGIN_DATA}/templates/<template>.md`, creating the folder if necessary. It will survive plugin updates there. The name is one or two words in Latin letters, lowercase, hyphenated: `journalism`, `investor-letter`.
 
-- Если у пользователя уже есть шаблон с таким именем, предложи доработать его или выбрать другое имя.
-- Если имя совпало со встроенным шаблоном, предупреди, что новый будет использоваться вместо него, и предложи другое имя.
-- Встроенные шаблоны в `${CLAUDE_PLUGIN_ROOT}/templates/` не меняй, если пользователь прямо не попросил.
+- If the user already has a template with this name, offer to refine it or choose another name.
+- If the name matches a built-in template, warn that the new one will be used instead of it and suggest another name.
+- Do not change the built-in templates in `${CLAUDE_PLUGIN_ROOT}/templates/` unless the user explicitly asks.
 
-## 6. Ответь
+## 6. Reply
 
-Дай путь к файлу и команду для запуска: `/code-to-brief:generate <шаблон>`. Напомни, что после первого результата шаблон можно доработать: `/code-to-brief:template <шаблон>: <что не понравилось>`.
+Give the file path and the command to run: `/code-to-brief:generate <template>`. Remind the user that the template can be refined after the first result: `/code-to-brief:template <template>: <what you did not like>`.
 
-## Доработка готового шаблона
+## Refining an existing template
 
-1. **Прочитай шаблон.** Сначала ищи его в `${CLAUDE_PLUGIN_DATA}/templates/`, потом среди встроенных.
-2. **Посмотри на результат.** Если пользователь дал справку, собранную по этому шаблону, или такой файл (`<проект>-<шаблон>.md`) лежит в корне проекта, прочитай его. Найди, какая строка шаблона привела к тому, что не понравилось, или чего в нём не хватило.
-3. **Реши, где чинить.** Если дело не в шаблоне, а в общих правилах `generate` или в самом проекте, скажи об этом и не подгоняй шаблон. Замечание об одном проекте преврати в правило, которое годится для любого, без сведений об этом проекте.
-4. **Предложи точечные правки.** Покажи для каждой, что было и что станет. Не переписывай то, что работает. Если замечание можно понять по-разному, спроси.
-5. **Пройди по списку из шага 4** и предложи исправить найденные пробелы отдельно от того, о чём просил пользователь.
-6. **Сохрани после согласия.** Шаблон пользователя меняй на месте. Встроенный не трогай: сохрани изменённую копию под тем же именем в `${CLAUDE_PLUGIN_DATA}/templates/` и предупреди, что теперь будет использоваться она.
-7. **Предложи проверить:** запустить `/code-to-brief:generate <шаблон>` ещё раз и сравнить с прошлым файлом.
+1. **Read the template.** Look for it first in `${CLAUDE_PLUGIN_DATA}/templates/`, then among the built-in ones.
+2. **Look at the result.** If the user provided a brief built with this template, or such a file (`<project>-<template>.md`) is in the project root, read it. Find which line of the template led to what they did not like, or what the template lacked.
+3. **Decide where to fix it.** If the problem is not in the template but in `generate`'s general rules or in the project itself, say so and do not bend the template to fit. Turn a remark about one project into a rule that suits any project, without information about this one.
+4. **Propose targeted edits.** For each, show what it was and what it will become. Do not rewrite what works. If the remark can be understood in different ways, ask.
+5. **Go through the list in step 4** and offer to fix any gaps you find, separately from what the user asked for.
+6. **Save after they agree.** Edit the user's template in place. Do not touch a built-in one: save the modified copy under the same name in `${CLAUDE_PLUGIN_DATA}/templates/` and warn that it will now be used instead.
+7. **Offer to check it:** run `/code-to-brief:generate <template>` again and compare with the previous file.

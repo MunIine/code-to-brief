@@ -1,5 +1,5 @@
 {
   "name": "code-to-brief",
-  "description": "Собирает из проекта справку в Markdown, которую можно закинуть в чат Claude и обсуждать проект без доступа к коду",
+  "description": "Builds a Markdown brief from a project that you can paste into Claude chat to discuss the project without access to the code",
   "version": "0.1.0"
 }

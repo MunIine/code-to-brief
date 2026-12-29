@@ -1,100 +1,102 @@
 ---
 name: generate
-description: Собирает из проекта один самодостаточный Markdown-файл, который можно закинуть в чат Claude (или другой ИИ-чат) и обсуждать проект без доступа к коду или добавить в память чата. Шаблоны - overview, portfolio, handoff. Используй, когда просят описать проект для чата или его памяти, сделать обзор или overview проекта, перенести проект из Claude Code в чат, подготовить описание для портфолио. Use when the user wants a project overview, brief or handoff file to paste into Claude chat or save to its memory, or a portfolio-ready project description.
-argument-hint: "[overview | portfolio | handoff | свой шаблон]"
+description: Builds a single self-contained Markdown file from a project that can be pasted into Claude chat (or another AI chat) to discuss the project without access to the code, or saved to the chat's memory. Templates - overview, portfolio, handoff. Use when the user wants to describe a project for a chat or its memory, get a project overview, brief or handoff file, move a project from Claude Code to chat, or prepare a portfolio-ready project description.
+argument-hint: "[overview | portfolio | handoff | custom template]"
 ---
 
-# Справка о проекте для чата
+# Project brief for chat
 
-Сделай один Markdown-файл о текущем проекте. Его прочитает ИИ в чате, который не видит ни кода, ни этого разговора, и по нему будет обсуждать проект с пользователем.
+Create one Markdown file about the current project. It will be read by an AI in a chat that sees neither the code nor this conversation, and that will use it to discuss the project with the user.
 
-Шаблон из аргументов: $ARGUMENTS
+Template from the arguments: $ARGUMENTS
 
-## 1. Выбери шаблон
+## 1. Choose a template
 
-Каждый шаблон лежит в отдельном файле. Имя файла и есть имя шаблона: `portfolio.md` - это `portfolio`. Файлы лежат в двух папках:
+Each template is a separate file. The file name is the template name: `portfolio.md` is `portfolio`. The files are in two folders:
 
-- `${CLAUDE_PLUGIN_DATA}/templates/` - шаблоны, которые добавил пользователь. Папки может не быть, это нормально;
-- `${CLAUDE_PLUGIN_ROOT}/templates/` - встроенные шаблоны.
+- `${CLAUDE_PLUGIN_DATA}/templates/` - templates added by the user. The folder may not exist, which is fine;
+- `${CLAUDE_PLUGIN_ROOT}/templates/` - built-in templates.
 
-Посмотри, что лежит в обеих папках, а не полагайся на список из подсказки. Если имя совпало, бери шаблон пользователя. Файлы, которые начинаются с `_`, шаблонами не считай.
+Look at what is in both folders instead of relying on the list in the argument hint. If a name appears in both, use the user's template. Files whose names start with `_` are not templates.
 
-- **Шаблон назван.** Прочитай его файл. Шаблон могут назвать и по-русски («портфолио», «хендофф») или описать своими словами: выбери подходящий файл. Остальные слова в аргументах считай уточнением: в «portfolio для фриланса» шаблон - `portfolio`.
-- **Шаблон не назван.** Подбери его по разговору, а если там ничего не подсказывает, используй `overview`.
-- **Подходящего файла нет.** Возьми за основу `${CLAUDE_PLUGIN_ROOT}/templates/_blank.md` и сам продумай вопросы, разделы и нюансы под эту задачу. Когда закончишь, предложи сохранить их как постоянный шаблон через `/code-to-brief:template`.
+- **A template is named.** Read its file. The user may name it in another language or describe it in their own words: choose the matching file. Treat the remaining words in the arguments as a refinement: in "portfolio for freelancing" the template is `portfolio`.
+- **No template is named.** Pick one based on the conversation, and if nothing there points to one, use `overview`.
+- **There is no matching file.** Start from `${CLAUDE_PLUGIN_ROOT}/templates/_blank.md` and work out the questions, sections and nuances for this task yourself. When you finish, offer to save them as a permanent template with `/code-to-brief:template`.
 
-Прочитай только файл нужного шаблона, остальные не нужны.
+Read only the file of the template you need; the others are not needed.
 
-## 2. Изучи проект
+## 2. Study the project
 
-Прочитай то, что есть:
+Read whatever exists:
 
-- README, CLAUDE.md, AGENTS.md, папку с документацией, changelog. Ищи в них и то, кто что делает в проекте: правила работы с ИИ часто прямо описывают роли;
-- манифест зависимостей, структуру папок, точки входа и основные экраны или команды;
-- историю git: первые и последние коммиты, крупные изменения, теги;
-- память Claude Code об этом проекте, если она доступна;
-- текущий разговор, если в нём обсуждали проект;
-- прошлые файлы, собранные этим плагином по любым шаблонам (`<проект>-*.md` в корне проекта). Бери из них то, что мог сообщить только пользователь: мотивы, роль, результат. Остальное проверяй заново. Если пользователь просит собрать файл с нуля, прошлые файлы не читай.
+- README, CLAUDE.md, AGENTS.md, the documentation folder, the changelog. Also look there for who does what in the project: rules for working with AI often describe the roles directly;
+- the dependency manifest, folder structure, entry points and main screens or commands;
+- git history: first and latest commits, major changes, tags;
+- Claude Code's memory about this project, if available;
+- the current conversation, if the project was discussed in it;
+- earlier files built by this plugin with any template (`<project>-*.md` in the project root). Take from them what only the user could have provided: motives, role, results. Verify everything else again. If the user asks to build the file from scratch, do not read earlier files.
 
-Читай столько кода, чтобы понимать, что продукт делает и как устроен. Весь код читать не нужно. Файлы с секретами (`.env` и все его варианты вроде `.env.production`, ключи, credentials) не открывай и исключай из поиска по содержимому (например, `--exclude=".env*"` в `grep`): иначе строки из них попадут в выдачу.
+Read enough code to understand what the product does and how it is built. You do not need to read all of it. Do not open files with secrets (`.env` and all its variants such as `.env.production`, keys, credentials), and exclude them from content searches (for example, `--exclude=".env*"` in `grep`): otherwise lines from them will end up in the output.
 
-Логи сессий (`~/.claude/projects/**/*.jsonl`) не читай: для этого есть отдельный скилл `/code-to-brief:generate-with-sessions`, его запускает сам пользователь.
+Do not read session logs (`~/.claude/projects/**/*.jsonl`): there is a separate skill for that, `/code-to-brief:generate-with-sessions`, which the user launches themselves.
 
-Когда источники расходятся, текущее состояние определяй по коду: README и заметки часто устаревают. Функцию, которая есть только в планах или в README, не описывай как готовую.
+When sources disagree, determine the current state from the code: READMEs and notes are often out of date. Do not describe a feature that exists only in plans or in the README as finished.
 
-Требование - ещё не факт. «Должно», «нужно», правило или неотмеченный пункт чек-листа не доказывают, что это сделано: пропусти такое или прямо назови требованием («по правилам проекта шансы должны показываться до покупки, в игре это не проверено»).
+A requirement is not yet a fact. "Must", "should", a rule or an unchecked checklist item does not prove that something was done: leave it out or explicitly call it a requirement ("the project rules say odds must be shown before purchase; this has not been verified in the game").
 
-Если кода в папке нет (например, он живёт в Roblox Studio или другом редакторе), описывай возможности по документации и один раз скажи об этом в самой справке: в разделе о состоянии или в «Чего не хватает».
+If the folder contains no code (for example, it lives in Roblox Studio or another editor), describe the features from the documentation and say so once in the brief itself: in the section on the project's state or in "What is missing".
 
-Цифры, даты и результаты из памяти, README и заметок проверяй по коду, git или готовым файлам: в заметках прогноз или план бывает записан как свершившийся факт. Если проверить не получилось, пиши «по заметкам проекта».
+Verify figures, dates and results from memory, the README and notes against the code, git or finished files: notes sometimes record a forecast or plan as something that has already happened. If you cannot verify them, write "according to the project notes".
 
-Причина - тоже утверждение, которое нужно подтвердить. Объяснение, почему что-то случилось, в заметках часто бывает догадкой ИИ, даже если записано уверенно. Как факт пиши его, только если его подтвердил пользователь, замер или проверка. Иначе помечай: «предположительно, новички уходили, потому что не находили кнопку».
+A reason is also a claim that needs confirmation. An explanation in the notes of why something happened is often an AI's guess, even if it is written confidently. State it as fact only if the user, a measurement or a check has confirmed it. Otherwise mark it: "presumably, new users left because they could not find the button".
 
-## 3. Спроси то, чего нет в проекте
+Do not fill the brief with guesses. When choosing which decisions to describe, prefer those whose reasons are known. If a reason is unknown, describe the decision without it; add a guess only if the brief is hard to understand without it. In a short brief, more than one or two "presumably" is a sign that some of them should go.
 
-Вопросы перечислены в файле шаблона. Это список того, что обычно важно, а не обязательная анкета: пропусти то, на что ответ уже есть в проекте, в разговоре или в прошлых файлах плагина, и добавь своё, если это нужно для задачи. Задай вопросы одним сообщением. Спрашивай, если без ответа останется пустым или неполным пункт, который требует шаблон (например, зачем начат проект или кто им пользуется). Об остальном не спрашивай, а внеси пробел в «Чего не хватает». Обычно хватает 2-3, предел - 5. Каждый вопрос - об одном: не склеивай несколько в один, чтобы уложиться в число.
+## 3. Ask about what the project does not show
 
-Если в проекте могут быть чужие или внутренние данные, спроси и о том, что нельзя раскрывать.
+The questions are listed in the template file. They are a list of what usually matters, not a mandatory questionnaire: skip those already answered in the project, the conversation or the plugin's earlier files, and add your own if the task needs them. Ask the questions in a single message. Ask when, without an answer, an item the template requires would be empty or incomplete (for example, why the project was started or who uses it). Do not ask about the rest; list the gap in "What is missing" instead. Usually 2-3 questions are enough, and 5 is the limit. Each question covers one thing: do not merge several into one to stay within the number.
 
-Если пользователь не хочет отвечать или ответить некому, продолжай без ответов и внеси пробелы в раздел «Чего не хватает», а если в шаблоне его нет, назови их в ответе.
+If the project may contain other people's or internal data, also ask what must not be disclosed.
 
-## 4. Напиши файл
+If the user does not want to answer or there is no one to answer, continue without the answers and list the gaps in the "What is missing" section, or, if the template has no such section, name them in your reply.
 
-Сохрани его в корне проекта под именем `<проект>-<шаблон>.md`, например `myapp-portfolio.md`. Имя шаблона в имени файла пиши по-английски. Если такой файл уже есть и сделан этим плагином, обнови его, сохранив правки пользователя. Если это чужой файл, выбери другое имя.
+## 4. Write the file
 
-Пиши на языке пользователя.
+Save it in the project root as `<project>-<template>.md`, for example `myapp-portfolio.md`. Write the template name in the file name in English. If such a file already exists and was made by this plugin, update it and keep the user's edits. If it is someone else's file, choose another name.
 
-### Как пользоваться шаблоном
+Write in the user's language. Translate the template's headings, labels and introductory note into it as well.
 
-- **Структура** задаёт разделы и их порядок. Текст в `<угловых скобках>` и описания под заголовками - это подсказки тебе: замени их содержанием и не переноси в готовый файл.
-- **Пустых разделов не оставляй.** Если для раздела или пункта нет сведений, убери его. Новый раздел добавляй, только если в проекте есть что-то важное для задачи, чему нет места в структуре.
-- **Объём** - это ориентир. Не растягивай текст ради числа слов.
-- **Нюансы** уточняют общие правила для этого шаблона, но не отменяют их. Если шаблон противоречит этому файлу, следуй этому файлу.
+### How to use the template
 
-### Общие правила
+- **Structure** sets the sections and their order. Text in `<angle brackets>` and the descriptions under headings are hints for you: replace them with content and do not carry them over into the finished file.
+- **Leave no empty sections.** If there is no information for a section or item, remove it. Add a new section only if the project has something important to the task that has no place in the structure.
+- **Length** is a guideline. Do not pad the text to reach a word count.
+- **Nuances** refine the general rules for this template but do not override them. If the template contradicts this file, follow this file.
 
-Действуют для любого шаблона, в том числе добавленного пользователем.
+### General rules
 
-- **Не выдумывай.** Цифры, пользователей, отзывы, роль и мотивы бери только из источников или ответов пользователя. Вывод, который сделал сам, помечай словом «предположительно».
-- **Описывай роль по существу.** «Автор проекта» ничего не говорит: назови, какие части сделал пользователь, а какие ИИ или другие люди. Если этого нет в источниках, спроси.
-- **Пиши для того, кто не видит код.** Поясняй внутренние названия. Пути к файлам и имена функций уместны, только если это разрешает шаблон.
-- **Описывай конкретно.** Вместо «мощный и удобный инструмент» напиши, что именно он делает. Это справка, а не реклама: красивый текст для портфолио пользователь напишет уже в чате.
-- **Не раскрывай лишнего.** Не включай ключи, пароли, токены, внутренние адреса, личные данные и локальные пути с именем пользователя. Имя заказчика указывай, только если пользователь разрешил. Ссылку на репозиторий давай, только если точно известно, что он открыт; иначе не включай её и скажи об этом в ответе.
+These apply to every template, including those added by the user.
 
-## 5. Проверь и отдай
+- **Do not make things up.** Take figures, users, reviews, role and motives only from the sources or the user's answers. Mark a conclusion you drew yourself with the word "presumably".
+- **Describe the role in substance.** "Project author" says nothing: name which parts the user did and which were done by AI or other people. If the sources do not say, ask.
+- **Write for someone who cannot see the code.** Explain internal names. File paths and function names are appropriate only if the template allows them.
+- **Be specific.** Instead of "a powerful and convenient tool", write what exactly it does. This is a brief, not an advertisement: the user will write polished portfolio copy later, in the chat.
+- **Do not disclose too much.** Do not include keys, passwords, tokens, internal addresses, personal data or local paths containing a username. Name the client only if the user has allowed it. Give a repository link only if you know for certain that it is public; otherwise leave it out and say so in your reply.
 
-Перечитай файл и проверь:
+## 5. Check and hand over
 
-- понятен ли он человеку, который впервые слышит о проекте;
-- подтверждается ли каждая заявленная возможность кодом, а если его в папке нет, документацией;
-- нет ли в нём секретов и личных данных.
+Reread the file and check:
 
-В ответе дай ссылку на файл и коротко напиши:
+- whether someone hearing about the project for the first time would understand it;
+- whether every claimed feature is confirmed by the code or, if the folder contains none, by the documentation;
+- whether it contains any secrets or personal data.
 
-- что в нём помечено как предположение и чего не хватает;
-- что стоит просмотреть перед отправкой, если есть чувствительные места;
-- одну готовую первую фразу для чата под эту задачу.
+In your reply, link to the file and briefly state:
 
-Если сессии ты не читал и из-за нехватки истории (причин решений, отказов, ошибок, хода работы) остался пустым или неполным пункт, который требует шаблон, добавь подсказку и назови, чего именно не нашлось: «Не нашёл, почему отказались от X. Если вы обсуждали это с Claude Code на этом компьютере, запустите `/code-to-brief:generate-with-sessions <шаблон>`: он прочитает прошлые сессии, но потратит примерно вдвое больше токенов». Если все пункты шаблона заполнены или не хватает другого, например числа пользователей или ссылок, подсказку не давай.
+- what is marked in it as an assumption and what is missing;
+- what to look over before sending, if there are sensitive places;
+- one ready-made opening message for the chat, suited to this task.
 
-Сам файл никуда не отправляй и не коммить.
+If you did not read the sessions and an item the template requires is empty or incomplete because of missing history (reasons for decisions, rejected options, mistakes, how the work went), add a hint and name exactly what you could not find: "I could not find why X was rejected. If you discussed it with Claude Code on this computer, run `/code-to-brief:generate-with-sessions <template>`: it will read past sessions but use roughly twice as many tokens." If all the template's items are filled in, or something else is missing, such as the number of users or links, do not give the hint.
+
+Do not send the file anywhere or commit it.

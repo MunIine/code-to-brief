@@ -1,20 +1,21 @@
 #!/usr/bin/env node
-// Достаёт из логов Claude Code только разговор: сообщения пользователя, его
-// ответы на вопросы и итоговые ответы ИИ. Логи только читает, в сеть не ходит.
+// Extracts only the conversation from Claude Code logs: the user's messages,
+// their answers to questions and the AI's final replies. Only reads the logs,
+// never accesses the network.
 //
-//   sessions.mjs list   [--project <папка>]... [--skip <id>]
-//   sessions.mjs read   [<id>...] [--user-only] [--project <папка>]... [--skip <id>]
-//   sessions.mjs search <regex> [--user-only] [--project <папка>]... [--skip <id>]
-//   sessions.mjs clean  <папка, которую создал read>
+//   sessions.mjs list   [--project <folder>]... [--skip <id>]
+//   sessions.mjs read   [<id>...] [--user-only] [--project <folder>]... [--skip <id>]
+//   sessions.mjs search <regex> [--user-only] [--project <folder>]... [--skip <id>]
+//   sessions.mjs clean  <folder created by read>
 
 import fs from 'node:fs';
 import os from 'node:os';
 import path from 'node:path';
 
 const USER_LIMIT = 4000;
-const AI_LIMIT = 6000; // таблицы и цифры обычно в середине ответа, их нельзя вырезать
-const PART_LIMIT = 40000; // столько Read открывает за один раз
-const SEARCH_FIRST = 20; // мотивы обычно обсуждают в начале проекта
+const AI_LIMIT = 6000; // tables and figures are usually in the middle of a reply and must not be cut out
+const PART_LIMIT = 40000; // how much Read opens at once
+const SEARCH_FIRST = 20; // motives are usually discussed at the start of a project
 const SEARCH_LAST = 40;
 const TMP_PREFIX = 'code-to-brief-sessions-';
 
@@ -29,18 +30,18 @@ function parseArgs(argv) {
     const arg = argv[i];
     if (arg === '--project' || arg === '--skip') {
       const value = argv[++i];
-      if (value === undefined) fail(`После ${arg} нужно значение`);
+      if (value === undefined) fail(`${arg} requires a value`);
       if (arg === '--project') opts.projects.push(value);
       else opts.skip.add(value);
     } else if (arg === '--user-only') opts.userOnly = true;
-    else if (arg.startsWith('--')) fail(`Неизвестный параметр: ${arg}`);
+    else if (arg.startsWith('--')) fail(`Unknown option: ${arg}`);
     else opts.rest.push(arg);
   }
   if (!opts.projects.length) opts.projects.push(process.cwd());
   return opts;
 }
 
-// --- Поиск файлов ---------------------------------------------------------
+// --- Finding files --------------------------------------------------------
 
 const fold = (s) => (process.platform === 'win32' ? s.toLowerCase() : s);
 
@@ -68,7 +69,7 @@ function findFiles(projects) {
   const found = new Set();
   for (const project of projects) {
     const root = path.resolve(project);
-    // Очень длинные имена Claude Code обрезает и дополняет хешем.
+    // Claude Code truncates very long names and appends a hash.
     const slug = fold(root.replace(/[^a-zA-Z0-9]/g, '-')).slice(0, 200);
     for (const dir of dirs) {
       const name = fold(dir.name);
@@ -77,9 +78,9 @@ function findFiles(projects) {
       for (const file of fs.readdirSync(full)) {
         if (!file.endsWith('.jsonl')) continue;
         const target = path.join(full, file);
-        // Точное совпадение берём целиком: проект могли переименовать, и внутри
-        // останется старый путь. Остальные папки - это вложенные папки и
-        // worktree проекта либо соседи с похожим именем, их различает cwd.
+        // Take an exact match as a whole: the project may have been renamed, and
+        // the old path stays inside. Other folders are the project's subfolders
+        // and worktrees or neighbors with a similar name; cwd tells them apart.
         if (name !== slug) {
           const cwd = firstCwd(target);
           if (!cwd || !isInside(cwd, root)) continue;
@@ -91,18 +92,18 @@ function findFiles(projects) {
   return [...found];
 }
 
-// --- Разбор ---------------------------------------------------------------
+// --- Parsing --------------------------------------------------------------
 
 const SECRETS = [
-  [/-----BEGIN [A-Z ]*PRIVATE KEY-----[\s\S]*?(?:-----END [A-Z ]*PRIVATE KEY-----|$)/g, '[скрыто]'],
-  [/\b(?:sk|pk|rk)[-_][A-Za-z0-9_-]{16,}/g, '[скрыто]'],
-  [/\b(?:gh[pousr]_|github_pat_|glpat-|xox[abprs]-|hf_|npm_)[A-Za-z0-9_-]{10,}/g, '[скрыто]'],
-  [/\b(?:AKIA|ASIA)[A-Z0-9]{16}\b/g, '[скрыто]'],
-  [/\bAIza[A-Za-z0-9_-]{30,}/g, '[скрыто]'],
-  [/\beyJ[A-Za-z0-9_-]{8,}\.[A-Za-z0-9_-]{8,}\.[A-Za-z0-9_-]*/g, '[скрыто]'],
-  [/\b\d{8,10}:[A-Za-z0-9_-]{35}(?![A-Za-z0-9_-])/g, '[скрыто]'],
-  [/(\b[a-z][a-z0-9+.-]*:\/\/[^\s:/@]*:)[^\s@/]+(@)/gi, '$1[скрыто]$2'],
-  [/((?:password|passwd|secret|token|api[-_]?key|пароль|токен)["'`]?\s*[:=]\s*["'`]?)[^\s"'`,;]{6,}/gi, '$1[скрыто]'],
+  [/-----BEGIN [A-Z ]*PRIVATE KEY-----[\s\S]*?(?:-----END [A-Z ]*PRIVATE KEY-----|$)/g, '[hidden]'],
+  [/\b(?:sk|pk|rk)[-_][A-Za-z0-9_-]{16,}/g, '[hidden]'],
+  [/\b(?:gh[pousr]_|github_pat_|glpat-|xox[abprs]-|hf_|npm_)[A-Za-z0-9_-]{10,}/g, '[hidden]'],
+  [/\b(?:AKIA|ASIA)[A-Z0-9]{16}\b/g, '[hidden]'],
+  [/\bAIza[A-Za-z0-9_-]{30,}/g, '[hidden]'],
+  [/\beyJ[A-Za-z0-9_-]{8,}\.[A-Za-z0-9_-]{8,}\.[A-Za-z0-9_-]*/g, '[hidden]'],
+  [/\b\d{8,10}:[A-Za-z0-9_-]{35}(?![A-Za-z0-9_-])/g, '[hidden]'],
+  [/(\b[a-z][a-z0-9+.-]*:\/\/[^\s:/@]*:)[^\s@/]+(@)/gi, '$1[hidden]$2'],
+  [/((?:password|passwd|secret|token|api[-_]?key|пароль|токен)["'`]?\s*[:=]\s*["'`]?)[^\s"'`,;]{6,}/gi, '$1[hidden]'],
 ];
 
 function clean(text) {
@@ -115,16 +116,16 @@ function cut(text, limit) {
   if (text.length <= limit) return text;
   const head = Math.floor(limit * 0.7);
   const tail = limit - head;
-  return `${text.slice(0, head)}\n[... пропущено ${text.length - limit} знаков ...]\n${text.slice(-tail)}`;
+  return `${text.slice(0, head)}\n[... ${text.length - limit} characters skipped ...]\n${text.slice(-tail)}`;
 }
 
 function textOf(content) {
   if (typeof content === 'string') return content;
   if (!Array.isArray(content)) return '';
-  return content.map((b) => (b?.type === 'text' ? b.text : b?.type === 'image' ? '[изображение]' : '')).filter(Boolean).join('\n');
+  return content.map((b) => (b?.type === 'text' ? b.text : b?.type === 'image' ? '[image]' : '')).filter(Boolean).join('\n');
 }
 
-// Служебные вставки приходят от имени user, но человек их не писал.
+// Service inserts arrive under the user role, but a person did not write them.
 const SERVICE = /^\s*(?:<(?:task-notification|agent-message|local-command-|bash-|side-sessions-event|ci-monitor-event|command-(?:name|message))|\[Request interrupted|\[Image: |Caveat: |This session is being continued from)/;
 
 function humanText(raw) {
@@ -143,16 +144,16 @@ function answersOf(entry) {
     return Object.entries(result.answers).map(([question, answer]) => {
       const note = result.annotations?.[question]?.notes;
       const value = Array.isArray(answer) ? answer.join(', ') : String(answer);
-      return `Вопрос ИИ: ${question}\nОтвет: ${value}${note ? `\nПримечание: ${note}` : ''}`;
+      return `AI question: ${question}\nAnswer: ${value}${note ? `\nNote: ${note}` : ''}`;
     }).join('\n\n');
   }
-  // Пользователь отклонил действие и объяснил, что не так.
+  // The user rejected an action and explained what was wrong.
   const content = entry.message?.content;
   if (!Array.isArray(content)) return '';
   for (const block of content) {
     if (block?.type !== 'tool_result' || !block.is_error) continue;
     const said = textOf(block.content).match(/^The user doesn't want to[\s\S]*?the user said:\s*([\s\S]+)/);
-    if (said) return `Отклонил действие ИИ: ${said[1].split(/\n\nNote: /)[0]}`;
+    if (said) return `Rejected an AI action: ${said[1].split(/\n\nNote: /)[0]}`;
   }
   return '';
 }
@@ -168,7 +169,7 @@ function parseSession(file) {
     const line = buffer.subarray(start, end);
     start = end + 1;
 
-    // В логах сотни мегабайт результатов инструментов: не разбираем их зря.
+    // Logs hold hundreds of megabytes of tool results: do not parse them needlessly.
     const has = (s) => line.includes(s);
     const isUser = has('"type":"user"');
     if (isUser && has('"tool_result"') && !has('"answers"') && !has("The user doesn't want to")) continue;
@@ -195,7 +196,7 @@ function parseSession(file) {
       if (isResult) text = clean(answersOf(entry));
       else if (!entry.origin || entry.origin.kind === 'human') text = humanText(textOf(entry.message?.content));
     } else if (entry.type === 'attachment' && entry.attachment?.type === 'queued_command') {
-      // Сообщение, которое пользователь отправил, пока ИИ ещё работал.
+      // A message the user sent while the AI was still working.
       const { origin, prompt, isMeta } = entry.attachment;
       if (!isMeta && (!origin || origin.kind === 'human')) text = humanText(textOf(prompt));
     }
@@ -205,8 +206,8 @@ function parseSession(file) {
   return session;
 }
 
-// Из каждого хода ИИ оставляем последнее сообщение: в нём итог, а до него
-// обычно идут заметки по ходу работы.
+// Keep the last message of each AI turn: it holds the result, and what comes
+// before it is usually progress notes.
 function keepFinalReplies(events) {
   return events.filter((event, i) => event.role === 'user' || events[i + 1]?.role !== 'ai');
 }
@@ -215,11 +216,11 @@ function load(opts) {
   const files = findFiles(opts.projects).filter((f) => !opts.skip.has(path.basename(f, '.jsonl')));
   const sessions = files.map(parseSession);
   const broken = sessions.reduce((sum, s) => sum + s.broken, 0);
-  if (broken) console.error(`Не удалось разобрать строк: ${broken}`);
+  if (broken) console.error(`Lines that could not be parsed: ${broken}`);
 
   const start = (s) => s.events[0]?.time || '';
   sessions.sort((a, b) => (start(a) < start(b) ? -1 : 1));
-  // Ответвлённая сессия начинается с копии исходной.
+  // A forked session starts with a copy of the original.
   const seen = new Set();
   for (const session of sessions) {
     session.events = keepFinalReplies(session.events.filter(({ uuid }) => {
@@ -232,7 +233,7 @@ function load(opts) {
   return sessions.filter((s) => s.events.some((e) => e.role === 'user'));
 }
 
-// --- Вывод ----------------------------------------------------------------
+// --- Output ---------------------------------------------------------------
 
 const day = (time) => time.slice(0, 10) || '?';
 
@@ -246,11 +247,11 @@ function describe(session) {
 
 function render(session, userOnly) {
   const info = describe(session);
-  const blocks = [`# Сессия: ${info.title}\n\n${info.period}, id ${session.id}`];
+  const blocks = [`# Session: ${info.title}\n\n${info.period}, id ${session.id}`];
   for (const event of session.events) {
     if (userOnly && event.role === 'ai') continue;
     const user = event.role === 'user';
-    blocks.push(`## ${user ? 'Пользователь' : 'ИИ'}, ${day(event.time)}\n\n${cut(event.text, user ? USER_LIMIT : AI_LIMIT)}`);
+    blocks.push(`## ${user ? 'User' : 'AI'}, ${day(event.time)}\n\n${cut(event.text, user ? USER_LIMIT : AI_LIMIT)}`);
   }
   return blocks;
 }
@@ -259,7 +260,7 @@ const sizeOf = (blocks) => blocks.reduce((sum, b) => sum + b.length + 2, 0);
 const kilo = (n) => `${Math.max(1, Math.round(n / 1000))}k`;
 
 function list(sessions) {
-  if (!sessions.length) return console.log('Сессий этого проекта не найдено.');
+  if (!sessions.length) return console.log('No sessions found for this project.');
   let full = 0;
   let own = 0;
   const rows = sessions.map((session) => {
@@ -268,17 +269,17 @@ function list(sessions) {
     const ownSize = sizeOf(render(session, true));
     full += size;
     own += ownSize;
-    return `${session.id} | ${info.period} | сообщений: ${info.users} | ${kilo(size)}, пользователь: ${kilo(ownSize)} | ${info.title}`;
+    return `${session.id} | ${info.period} | messages: ${info.users} | ${kilo(size)}, user: ${kilo(ownSize)} | ${info.title}`;
   });
-  console.log(`Сессий: ${sessions.length}. Объём в знаках: ${kilo(full)}, только сообщения пользователя: ${kilo(own)}.\n`);
+  console.log(`Sessions: ${sessions.length}. Size in characters: ${kilo(full)}, user messages only: ${kilo(own)}.\n`);
   console.log(rows.join('\n'));
 }
 
 function read(sessions, ids, userOnly) {
   const missing = ids.filter((id) => !sessions.some((s) => s.id.startsWith(id)));
-  if (missing.length) fail(`Не найдены сессии: ${missing.join(', ')}`);
+  if (missing.length) fail(`Sessions not found: ${missing.join(', ')}`);
   const chosen = ids.length ? sessions.filter((s) => ids.some((id) => s.id.startsWith(id))) : sessions;
-  if (!chosen.length) return console.log('Сессий этого проекта не найдено.');
+  if (!chosen.length) return console.log('No sessions found for this project.');
 
   const parts = [];
   let current = '';
@@ -292,7 +293,7 @@ function read(sessions, ids, userOnly) {
   parts.push(current);
 
   const dir = fs.mkdtempSync(path.join(os.tmpdir(), TMP_PREFIX));
-  console.log(`Папка: ${dir}\nСессий: ${chosen.length}. Файлы по порядку времени:`);
+  console.log(`Folder: ${dir}\nSessions: ${chosen.length}. Files in chronological order:`);
   parts.forEach((part, i) => {
     const file = path.join(dir, `${String(i + 1).padStart(3, '0')}.md`);
     fs.writeFileSync(file, part, { mode: 0o600 });
@@ -301,12 +302,12 @@ function read(sessions, ids, userOnly) {
 }
 
 function search(sessions, source, userOnly) {
-  if (!source) fail('Нужно выражение для поиска');
+  if (!source) fail('A search expression is required');
   let pattern;
   try {
     pattern = new RegExp(source, 'iu');
   } catch (error) {
-    fail(`Неверное выражение: ${error.message}`);
+    fail(`Invalid expression: ${error.message}`);
   }
   const found = [];
   for (const session of sessions) {
@@ -316,24 +317,24 @@ function search(sessions, source, userOnly) {
       if (!match) continue;
       const from = Math.max(0, match.index - 70);
       const quote = event.text.slice(from, match.index + 130).replace(/\s+/g, ' ');
-      found.push({ time: event.time, line: `${session.id.slice(0, 8)} | ${day(event.time)} | ${event.role === 'user' ? 'Пользователь' : 'ИИ'}: ${quote}` });
+      found.push({ time: event.time, line: `${session.id.slice(0, 8)} | ${day(event.time)} | ${event.role === 'user' ? 'User' : 'AI'}: ${quote}` });
     }
   }
-  // Сессии могут идти параллельно, поэтому сортируем сами сообщения.
+  // Sessions may run in parallel, so sort the messages themselves.
   found.sort((a, b) => (a.time < b.time ? -1 : a.time > b.time ? 1 : 0));
   const hits = found.map((hit) => hit.line);
-  console.log(`Совпадений: ${hits.length}\n`);
+  console.log(`Matches: ${hits.length}\n`);
   const skipped = hits.length - SEARCH_FIRST - SEARCH_LAST;
-  if (skipped > 0) hits.splice(SEARCH_FIRST, skipped, `[... пропущено совпадений: ${skipped}, уточни выражение ...]`);
+  if (skipped > 0) hits.splice(SEARCH_FIRST, skipped, `[... matches skipped: ${skipped}, narrow the expression ...]`);
   console.log(hits.join('\n\n'));
 }
 
 function cleanUp(dir) {
   const full = dir && path.resolve(dir);
   const ours = full && path.basename(full).startsWith(TMP_PREFIX) && isInside(full, os.tmpdir());
-  if (!ours) fail('Удаляю только временную папку, которую создала команда read');
+  if (!ours) fail('Only a temporary folder created by the read command can be deleted');
   fs.rmSync(full, { recursive: true, force: true });
-  console.log('Временная папка удалена.');
+  console.log('Temporary folder deleted.');
 }
 
 const [command, ...argv] = process.argv.slice(2);
@@ -342,4 +343,4 @@ if (command === 'list') list(load(opts));
 else if (command === 'read') read(load(opts), opts.rest, opts.userOnly);
 else if (command === 'search') search(load(opts), opts.rest.join(' '), opts.userOnly);
 else if (command === 'clean') cleanUp(opts.rest[0]);
-else fail('Команды: list, read, search, clean');
+else fail('Commands: list, read, search, clean');

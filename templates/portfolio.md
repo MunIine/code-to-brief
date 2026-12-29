@@ -1,61 +1,61 @@
 # portfolio
 
-Включить проект в портфолио: обсудить в чате, как его подать, и написать текст.
+Include the project in a portfolio: discuss in the chat how to present it and write the text.
 
-## Вопросы
+## Questions
 
-- Для кого портфолио: работодатели, заказчики, конкретная вакансия?
-- Что было самым сложным или чем пользователь больше всего гордится?
-- Какие части сделал сам пользователь, а какие ИИ или другие люди?
-- Какие есть цифры и отзывы, что из этого можно показывать?
+- Who is the portfolio for: employers, clients, a specific job opening?
+- What was the hardest part, or what is the user most proud of?
+- Which parts did the user do themselves, and which were done by AI or other people?
+- What figures and reviews are there, and which of them can be shown?
 
-## Объём
+## Length
 
-600-1200 слов, для большого проекта до 2000.
+600-1200 words, up to 2000 for a large project.
 
-## Структура
+## Structure
 
 ```markdown
-# <Название>
+# <Name>
 
-> Это справка о проекте для обсуждения в чате. Кода у тебя нет. Опирайся на
-> эту справку, а если сведений не хватает, спроси и не додумывай.
-> Цель обсуждения: включить проект в портфолио для <кого>.
-> Справка составлена <дата>.
+> This is a project brief for discussion in chat. You do not have the code.
+> Rely on this brief, and if information is missing, ask instead of guessing.
+> Purpose of the discussion: include the project in a portfolio for <whom>.
+> Brief written on <date>.
 
-## Суть
-Два-четыре предложения: что это и для кого.
+## Summary
+Two to four sentences: what it is and who it is for.
 
-## Какую проблему решает
-Что было неудобно до проекта и почему не подошли аналоги.
+## What problem it solves
+What was inconvenient before the project and why the alternatives did not fit.
 
-## Роль и результат
-Какие части сделал пользователь. Чем закончилось: пользователи, цифры, отзывы.
+## Role and result
+Which parts the user did. How it turned out: users, figures, reviews.
 
-## Что умеет
-Главные возможности глазами пользователя продукта.
+## What it can do
+The main features from the point of view of the product's user.
 
-## Что в нём интересного
-Два-четыре сложных места. Для каждого:
-**Трудность.** В чём была сложность.
-**Решение.** Что сделали и что это дало.
+## What is interesting about it
+Two to four challenging parts. For each:
+**Challenge.** What the difficulty was.
+**Solution.** What was done and what it achieved.
 
-## Как устроен
-Стек и архитектура в одном абзаце.
+## How it is built
+The stack and architecture in one paragraph.
 
-## Состояние
-Что запущено, с какого времени, что не закончено.
+## Current state
+What is live, since when, what is unfinished.
 
-## Материалы
-Ссылки. Какие скриншоты или видео стоит приложить и что на них показать.
+## Materials
+Links. Which screenshots or videos are worth attaching and what to show in them.
 
-## Чего не хватает
-Важные для портфолио сведения, которых не нашлось в проекте.
+## What is missing
+Information important for the portfolio that was not found in the project.
 ```
 
-## Нюансы
+## Nuances
 
-- Для «Что в нём интересного» бери то, что назвал пользователь, и проверяй по коду, как это сделано на самом деле.
-- Объясняй сложные места так, чтобы их понял и человек, который не пишет код.
-- Мелкие ограничения и внутренние детали опускай, но незаконченное не выдавай за готовое.
-- Если роль в какой-то части проекта неизвестна, напиши об этом в «Чего не хватает»: на собеседовании об этом спросят.
+- For "What is interesting about it", take what the user named and check in the code how it is actually done.
+- Explain the challenging parts so that someone who does not write code can understand them too.
+- Leave out minor limitations and internal details, but do not present unfinished work as finished.
+- If the role in some part of the project is unknown, say so in "What is missing": it will come up in an interview.

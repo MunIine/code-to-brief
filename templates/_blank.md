@@ -1,53 +1,53 @@
 <!--
-Заготовка для своего шаблона. Проще всего создать шаблон командой
-/code-to-brief:template, но можно и вручную:
-1. Скопируй этот файл в папку templates/ с данными плагина:
-   ~/.claude/plugins/data/<id плагина>/templates/<шаблон>.md
-   Там он переживёт обновления плагина. Имя - коротко, латиницей, строчными
-   буквами: journalism.md вызывается как /code-to-brief:generate journalism.
-2. Заполни разделы ниже и удали этот комментарий.
-3. Держи файл коротким, примерно до 60 строк. Не повторяй общие правила
-   скилла generate: они действуют всегда, и отменить их здесь нельзя.
+A blank for your own template. The easiest way to create a template is the
+/code-to-brief:template command, but you can also do it by hand:
+1. Copy this file to the templates/ folder in the plugin's data:
+   ~/.claude/plugins/data/<plugin id>/templates/<template>.md
+   It will survive plugin updates there. Keep the name short, in lowercase
+   Latin letters: journalism.md is called as /code-to-brief:generate journalism.
+2. Fill in the sections below and delete this comment.
+3. Keep the file short, up to about 60 lines. Do not repeat the general rules
+   of the generate skill: they always apply and cannot be overridden here.
 -->
 
-# <шаблон>
+# <template>
 
-<Одна-две фразы: что пользователь будет делать с этим файлом в чате.>
+<One or two sentences: what the user will do with this file in the chat.>
 
-## Вопросы
+## Questions
 
-<Два-четыре вопроса о том, чего не узнать из кода и что важно для этой задачи.>
+<Two to four questions about what the code cannot tell you and what matters for this task.>
 
-- <Для кого это?>
-- <Что должно получиться в итоге?>
+- <Who is this for?>
+- <What should come out of it?>
 
-## Объём
+## Length
 
-<Например: 600-1200 слов.>
+<For example: 600-1200 words.>
 
-## Структура
+## Structure
 
 ```markdown
-# <Название>
+# <Name>
 
-> Это справка о проекте для обсуждения в чате. Кода у тебя нет. Опирайся на
-> эту справку, а если сведений не хватает, спроси и не додумывай.
-> Цель обсуждения: <цель>. Справка составлена <дата>.
+> This is a project brief for discussion in chat. You do not have the code.
+> Rely on this brief, and if information is missing, ask instead of guessing.
+> Purpose of the discussion: <purpose>. Brief written on <date>.
 
-## Суть
-Два-четыре предложения: что это, для кого, какую проблему решает.
+## Summary
+Two to four sentences: what it is, who it is for, what problem it solves.
 
-## <Раздел, важный для этой задачи>
-Что здесь написать.
+## <Section that matters for this task>
+What to write here.
 
-## Состояние
-Что работает, что не закончено, известные ограничения.
+## Current state
+What works, what is unfinished, known limitations.
 
-## Чего не хватает
-Важные для задачи сведения, которых не нашлось в проекте.
+## What is missing
+Information important to the task that was not found in the project.
 ```
 
-## Нюансы
+## Nuances
 
-- <Что раскрыть подробнее, а что опустить.>
-- <Чего в таком файле быть не должно.>
+- <What to cover in more detail and what to leave out.>
+- <What such a file must not contain.>
