@@ -1,5 +1,13 @@
 {
   "name": "code-to-brief",
   "description": "Builds a Markdown brief from a project that you can paste into Claude chat to discuss the project without access to the code",
-  "version": "0.1.0"
+  "version": "0.1.0",
+  "author": {
+    "name": "Munline",
+    "url": "https://github.com/MunIine"
+  },
+  "homepage": "https://github.com/MunIine/code-to-brief",
+  "repository": "https://github.com/MunIine/code-to-brief",
+  "license": "MIT",
+  "keywords": ["documentation", "brief", "overview", "portfolio", "handoff"]
 }

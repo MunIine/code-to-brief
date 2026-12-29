@@ -1,0 +1,14 @@
+{
+  "name": "munline",
+  "description": "Claude Code plugins by Munline",
+  "owner": {
+    "name": "Munline"
+  },
+  "plugins": [
+    {
+      "name": "code-to-brief",
+      "source": "./",
+      "description": "Builds a Markdown brief from a project that you can paste into Claude chat to discuss the project without access to the code"
+    }
+  ]
+}

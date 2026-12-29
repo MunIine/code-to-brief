@@ -6,8 +6,13 @@ Claude studies the code, documentation and git history, asks about what it canno
 
 ## Quick start
 
-1. Put the plugin folder in `~/.claude/skills/code-to-brief` (on Windows, `%USERPROFILE%\.claude\skills\code-to-brief`).
-2. Restart Claude Code.
+1. In Claude Code, install the plugin:
+
+```
+/plugin install code-to-brief --marketplace MunIine/code-to-brief
+```
+
+2. If the commands do not appear, restart Claude Code.
 3. Open your project and run:
 
 ```
@@ -16,7 +21,9 @@ Claude studies the code, documentation and git history, asks about what it canno
 
 A `<project>-overview.md` file will appear in the project root.
 
-To try the plugin without installing it, run `claude --plugin-dir <path to the plugin folder>`.
+The install command needs Claude Code 2.1.275 or later. On older versions, run `/plugin marketplace add MunIine/code-to-brief`, then `/plugin install code-to-brief@munline`.
+
+To try the plugin without installing it, clone the repository and run `claude --plugin-dir <path to the plugin folder>`.
 
 ## Commands
 
@@ -74,7 +81,8 @@ Claude follows these rules when building a brief, but they are instructions for 
 
 - **Facts.** Features are checked against the code, conclusions are marked as assumptions, and missing information is listed in the brief or in the reply.
 - **Secrets.** `.env` files and keys are not opened. Passwords, personal data and internal addresses are not included in the brief.
-- **Sessions.** The script only reads the logs, does not access the network, and hides common kinds of keys and passwords, but not all of them. It puts the conversations in a temporary folder, which Claude deletes after reading.
+- **Sessions.** Past sessions are read only when you launch `generate-with-sessions`. A local script reads the logs in `~/.claude/projects`, does not access the network, and hides common kinds of keys and passwords, but not all of them. It puts the extracted conversations in a temporary folder, which Claude deletes after reading.
+- **What Claude sees.** The files and conversations Claude reads are sent to the model, as in any Claude Code session. The plugin itself collects no data and sends nothing to its author.
 
 ## License
 
