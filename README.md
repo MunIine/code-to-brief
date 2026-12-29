@@ -1,4 +1,4 @@
-<img src="assets/icon.png" alt="code-to-brief icon" width="96">
+<img src=".claude-plugin/icon.png" alt="code-to-brief icon" width="96">
 
 # code-to-brief
 
