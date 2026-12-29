@@ -86,6 +86,10 @@ Claude follows these rules when building a brief, but they are instructions for 
 - **Sessions.** Past sessions are read only when you launch `generate-with-sessions`. A local script reads the logs in `~/.claude/projects`, does not access the network, and hides common kinds of keys and passwords, but not all of them. It puts the extracted conversations in a temporary folder, which Claude deletes after reading.
 - **What Claude sees.** The files and conversations Claude reads are sent to the model, as in any Claude Code session. The plugin itself collects no data and sends nothing to its author.
 
+## Privacy
+
+[Privacy Policy](https://github.com/MunIine/code-to-brief/blob/main/PRIVACY.md)
+
 ## License
 
 [MIT](LICENSE)
